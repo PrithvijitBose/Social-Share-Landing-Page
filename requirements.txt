@@ -1,0 +1,44 @@
+# requirements.txt
+#
+# This is a Node.js / Next.js project, so there is no pip-style dependency
+# resolution — npm + package.json + package-lock.json fill that role.
+# This file exists as a plain-text manifest (as requested) of every piece
+# of tech installed for this project and why it's here.
+#
+# Install everything with:
+#   npm install
+#
+# Run locally with:
+#   npm run dev
+
+# ---- Runtime ----------------------------------------------------------
+next==16.2.10                # React framework (App Router, Turbopack build)
+react==19.2.4                # UI library
+react-dom==19.2.4            # DOM renderer for React
+# framer-motion==^12.42.2      # Scroll reveals, count-up stat animation, entrance motion
+# lucide-react==^1.25.0        # Icon set used across nav/features/CTA/console
+clsx==^2.1.1                 # Small conditional className helper
+
+# ---- Styling ------------------------------------------------------------
+tailwindcss==^4               # Utility-first CSS engine
+@tailwindcss/postcss==^4       # Tailwind v4 PostCSS plugin (wired in postcss.config.mjs)
+
+# ---- Tooling / types (dev only) ----------------------------------------
+typescript==^5
+@types/node==^20
+@types/react==^19
+@types/react-dom==^19
+eslint==^9
+eslint-config-next==16.2.10
+
+# ---- Notes ----------------------------------------------------------
+# - Fonts: uses system/native font stacks (Iowan Old Style / Palatino /
+#   Georgia for display, system sans for body, system mono for code) so the
+#   project builds with zero external network calls. If you deploy
+#   somewhere with internet access at build time (e.g. Vercel) and want the
+#   exact editorial serif look, swap in next/font/google with "Fraunces"
+#   (display), "Inter" (body) and "JetBrains Mono" (code) — see the
+#   commented-out block this repo shipped with originally in app/layout.tsx
+#   history, or just install the fonts yourself.
+# - No backend, no database, no API keys, no analytics — this is a fully
+#   static marketing page (next build && next start / next export-able).
