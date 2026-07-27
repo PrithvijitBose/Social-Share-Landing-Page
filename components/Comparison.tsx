@@ -22,8 +22,12 @@ const ROWS: Row[] = [
 
 export default function Comparison() {
   return (
-    <section id="compare" className="bg-yolk py-24 text-yolk-ink md:py-28">
-      <div className="container-page grid grid-cols-1 gap-12 md:grid-cols-[0.9fr_1.1fr] md:items-center">
+    <section id="compare" className="bg-yolk py-24 text-yolk-ink md:py-28 relative overflow-hidden">
+      {/* Subtle decorative circles */}
+      <div aria-hidden className="pointer-events-none absolute -top-20 -right-20 h-[300px] w-[300px] rounded-full bg-white/[0.05] blur-[80px]" />
+      <div aria-hidden className="pointer-events-none absolute -bottom-20 -left-20 h-[250px] w-[250px] rounded-full bg-black/[0.05] blur-[80px]" />
+
+      <div className="container-page grid grid-cols-1 gap-12 md:grid-cols-[0.9fr_1.1fr] md:items-center relative">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
@@ -53,34 +57,70 @@ export default function Comparison() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="overflow-hidden rounded-2xl border border-black/10 bg-bg text-ink shadow-[0_30px_70px_-35px_rgba(0,0,0,0.6)]"
         >
+          {/* Header */}
           <div className="grid grid-cols-4 gap-2 border-b border-line px-5 py-3 text-xs text-ink-faint">
             <span>Feature</span>
-            <span className="rounded bg-yolk px-2 py-1 text-center font-semibold text-yolk-ink">
+            <span className="rounded-lg bg-gradient-to-r from-yolk to-amber-400 px-2 py-1.5 text-center font-semibold text-yolk-ink shadow-[0_0_20px_rgba(244,197,24,0.2)]">
               SocialShare
             </span>
             <span className="text-center">Legacy 1</span>
             <span className="text-center">Legacy 2</span>
           </div>
-          {ROWS.map((r) => (
-            <div
+
+          {/* Rows with stagger */}
+          {ROWS.map((r, i) => (
+            <motion.div
               key={r.feature}
-              className="grid grid-cols-4 items-center gap-2 border-b border-line px-5 py-3 text-sm last:border-0"
+              initial={{ opacity: 0, x: -10 }}
+              whileInView={{ opacity: 1, x: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.35, delay: i * 0.06 }}
+              className="group grid grid-cols-4 items-center gap-2 border-b border-line px-5 py-3.5 text-sm last:border-0 transition-colors duration-200 hover:bg-white/[0.02]"
             >
               <span className="text-ink-dim">{r.feature}</span>
               <span className="text-center font-semibold text-leaf">
                 {r.positive ? (
-                  <Check size={15} className="mx-auto" />
+                  <motion.span
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ type: "spring", delay: i * 0.06 + 0.2 }}
+                  >
+                    <Check size={15} className="mx-auto" />
+                  </motion.span>
                 ) : (
                   r.pop
                 )}
               </span>
               <span className="text-center text-danger/80">
-                {r.positive ? <X size={15} className="mx-auto" /> : r.legacy1}
+                {r.positive ? (
+                  <motion.span
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ type: "spring", delay: i * 0.06 + 0.3 }}
+                  >
+                    <X size={15} className="mx-auto" />
+                  </motion.span>
+                ) : (
+                  r.legacy1
+                )}
               </span>
               <span className="text-center text-danger/80">
-                {r.positive ? <X size={15} className="mx-auto" /> : r.legacy2}
+                {r.positive ? (
+                  <motion.span
+                    initial={{ scale: 0 }}
+                    whileInView={{ scale: 1 }}
+                    viewport={{ once: true }}
+                    transition={{ type: "spring", delay: i * 0.06 + 0.4 }}
+                  >
+                    <X size={15} className="mx-auto" />
+                  </motion.span>
+                ) : (
+                  r.legacy2
+                )}
               </span>
-            </div>
+            </motion.div>
           ))}
         </motion.div>
       </div>

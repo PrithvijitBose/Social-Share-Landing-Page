@@ -1,10 +1,25 @@
 "use client";
 
-import { useState } from "react";
-import { motion } from "framer-motion";
+import { useState, useRef } from "react";
+import { motion, useInView } from "framer-motion";
 import { Check, Copy } from "lucide-react";
 
-const SNIPPET = `import { SocialShare } from "socialshare";
+const CODE_LINES = [
+  { num: 1, spans: [{ text: 'import', cls: 'text-leaf' }, { text: ' { SocialShare } ', cls: 'text-ink-dim' }, { text: 'from', cls: 'text-leaf' }, { text: ' "@prithvijit/sharebutton-react"', cls: 'text-yolk' }, { text: ';', cls: 'text-ink-dim' }] },
+  { num: 2, spans: [] },
+  { num: 3, spans: [{ text: 'export default function', cls: 'text-leaf' }, { text: ' Page', cls: 'text-ink' }, { text: '() {', cls: 'text-ink-dim' }] },
+  { num: 4, spans: [{ text: '  return', cls: 'text-leaf' }, { text: ' (', cls: 'text-ink-dim' }] },
+  { num: 5, spans: [{ text: '    // drop it wherever you need it', cls: 'text-ink-faint' }] },
+  { num: 6, spans: [{ text: '    <', cls: 'text-ink-dim' }, { text: 'SocialShare', cls: 'text-danger' }] },
+  { num: 7, spans: [{ text: '      url', cls: 'text-ink-dim' }, { text: '={window.location.href}', cls: 'text-ink-dim' }] },
+  { num: 8, spans: [{ text: '      networks', cls: 'text-ink-dim' }, { text: '={[', cls: 'text-ink-dim' }, { text: '"whatsapp"', cls: 'text-yolk' }, { text: ', ', cls: 'text-ink-dim' }, { text: '"x"', cls: 'text-yolk' }, { text: ', ', cls: 'text-ink-dim' }, { text: '"linkedin"', cls: 'text-yolk' }, { text: ']}', cls: 'text-ink-dim' }] },
+  { num: 9, spans: [{ text: '      theme', cls: 'text-ink-dim' }, { text: '=', cls: 'text-ink-dim' }, { text: '"dark"', cls: 'text-yolk' }] },
+  { num: 10, spans: [{ text: '    ', cls: '' }, { text: '/>', cls: 'text-danger' }] },
+  { num: 11, spans: [{ text: '  );', cls: 'text-ink-dim' }] },
+  { num: 12, spans: [{ text: '}', cls: 'text-ink-dim' }] },
+];
+
+const SNIPPET = `import { SocialShare } from "@prithvijit/sharebutton-react";
 
 export default function Page() {
   return (
@@ -25,6 +40,8 @@ const CHECKS = [
 
 export default function CodeSetup() {
   const [copied, setCopied] = useState(false);
+  const codeRef = useRef<HTMLDivElement>(null);
+  const inView = useInView(codeRef, { once: true, margin: "-10%" });
 
   async function copy() {
     try {
@@ -54,72 +71,78 @@ export default function CodeSetup() {
             Any framework.
           </h2>
           <p className="mt-5 max-w-md text-[15px] leading-relaxed text-ink-dim">
-           Fully typed, zero-dependency, and built to drop into your UI in seconds — no boilerplate or extra config required..
+           Fully typed, zero-dependency, and built to drop into your UI in seconds — no boilerplate or extra config required.
           </p>
 
           <ul className="mt-7 space-y-3">
-            {CHECKS.map((c) => (
-              <li key={c} className="flex items-center gap-3 text-sm">
+            {CHECKS.map((c, i) => (
+              <motion.li
+                key={c}
+                initial={{ opacity: 0, x: -10 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.35, delay: i * 0.08 }}
+                className="flex items-center gap-3 text-sm"
+              >
                 <span className="flex h-5 w-5 items-center justify-center rounded bg-leaf text-[#06210f]">
                   <Check size={12} strokeWidth={3} />
                 </span>
                 {c}
-              </li>
+              </motion.li>
             ))}
           </ul>
         </motion.div>
 
         <motion.div
+          ref={codeRef}
           initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: "-10%" }}
           transition={{ duration: 0.5, delay: 0.1 }}
-          className="overflow-hidden rounded-2xl border border-line bg-bg-raised shadow-[0_30px_70px_-35px_rgba(0,0,0,0.7)]"
+          className="group overflow-hidden rounded-2xl border border-line bg-bg-raised shadow-[0_30px_70px_-35px_rgba(0,0,0,0.7)] transition-all duration-500 hover:border-line/80 hover:shadow-[0_30px_70px_-25px_rgba(244,197,24,0.08)]"
         >
+          {/* Window chrome */}
           <div className="flex items-center justify-between border-b border-line px-4 py-3">
             <div className="flex items-center gap-1.5">
-              <span className="h-2.5 w-2.5 rounded-full bg-danger/70" />
-              <span className="h-2.5 w-2.5 rounded-full bg-yolk/70" />
-              <span className="h-2.5 w-2.5 rounded-full bg-leaf/70" />
+              <span className="h-2.5 w-2.5 rounded-full bg-danger/70 transition-colors hover:bg-danger" />
+              <span className="h-2.5 w-2.5 rounded-full bg-yolk/70 transition-colors hover:bg-yolk" />
+              <span className="h-2.5 w-2.5 rounded-full bg-leaf/70 transition-colors hover:bg-leaf" />
             </div>
             <span className="font-mono text-xs text-ink-faint">page.tsx</span>
             <button
               onClick={copy}
               aria-label="Copy code"
-              className="flex items-center gap-1.5 text-xs text-ink-faint transition hover:text-ink"
+              className="flex items-center gap-1.5 text-xs text-ink-faint transition-colors hover:text-ink"
             >
               {copied ? <Check size={13} /> : <Copy size={13} />}
-              {copied ? "Copied" : "Copy"}
+              {copied ? "Copied!" : "Copy"}
             </button>
           </div>
-          <pre className="overflow-x-auto p-5 font-mono text-[13px] leading-relaxed text-ink-dim">
-            <code>
-              <span className="text-leaf">import</span>{" "}
-              {"{ SocialShare }"} <span className="text-leaf">from</span>{" "}
-              <span className="text-yolk">&quot;@prithvijit/sharebutton-react&quot;</span>;
-              {"\n\n"}
-              <span className="text-leaf">export default function</span>{" "}
-              <span className="text-ink">Page</span>() {"{"}
-              {"\n  "}
-              <span className="text-leaf">return</span> ({"\n    "}
-              <span className="text-ink-faint">
-                {"// drop it wherever you need it"}
-              </span>
-              {"\n    "}
-              <span className="text-danger">&lt;SocialShare</span>
-              {"\n      "}url={"{"}window.location.href{"}"}
-              {"\n      "}networks={"{"}[
-              <span className="text-yolk">&quot;whatsapp&quot;</span>,{" "}
-              <span className="text-yolk">&quot;x&quot;</span>,{" "}
-              <span className="text-yolk">&quot;linkedin&quot;</span>]{"}"}
-              {"\n      "}theme=<span className="text-yolk">&quot;dark&quot;</span>
-              {"\n    "}
-              <span className="text-danger">/&gt;</span>
-              {"\n  "});
-              {"\n"}
-              {"}"}
-            </code>
-          </pre>
+
+          {/* Code with line numbers */}
+          <div className="overflow-x-auto p-5">
+            <table className="w-full font-mono text-[13px] leading-relaxed">
+              <tbody>
+                {CODE_LINES.map((line, lineIdx) => (
+                  <motion.tr
+                    key={line.num}
+                    initial={{ opacity: 0 }}
+                    animate={inView ? { opacity: 1 } : { opacity: 0 }}
+                    transition={{ duration: 0.3, delay: lineIdx * 0.04 }}
+                  >
+                    <td className="code-line-number select-none pr-4 text-right align-top">
+                      {line.num}
+                    </td>
+                    <td className="whitespace-pre">
+                      {line.spans.length === 0 ? "\u00A0" : line.spans.map((s, j) => (
+                        <span key={j} className={s.cls}>{s.text}</span>
+                      ))}
+                    </td>
+                  </motion.tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
         </motion.div>
       </div>
     </section>

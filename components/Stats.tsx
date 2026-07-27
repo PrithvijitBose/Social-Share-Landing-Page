@@ -8,13 +8,14 @@ interface Stat {
   suffix: string;
   label: string;
   prefix?: string;
+  glow: string;
 }
 
 const STATS: Stat[] = [
-  { value: 1, suffix: "", label: "component", },
-  { value: 9, suffix: "", label: "share networks" },
-  { value: 0, suffix: "", label: "runtime dependencies" },
-  { value: 30, suffix: "", label: "seconds setup time" },
+  { value: 1, suffix: "", label: "component", glow: "rgba(244, 197, 24, 0.15)" },
+  { value: 9, suffix: "", label: "share networks", glow: "rgba(47, 191, 110, 0.15)" },
+  { value: 0, suffix: "", label: "runtime dependencies", glow: "rgba(244, 197, 24, 0.15)" },
+  { value: 30, suffix: "", label: "seconds setup time", glow: "rgba(47, 191, 110, 0.15)" },
 ];
 
 function CountUp({ value, suffix, prefix }: Stat) {
@@ -48,24 +49,43 @@ function CountUp({ value, suffix, prefix }: Stat) {
 
 export default function Stats() {
   return (
-    <section className="border-y border-line bg-bg-raised">
-      <div className="container-page grid grid-cols-2 divide-x divide-y divide-line md:grid-cols-4 md:divide-y-0">
+    <section className="relative border-y border-line bg-bg-raised overflow-hidden">
+      {/* Gradient accent line at top */}
+      <div className="glow-divider" />
+
+      <div className="container-page grid grid-cols-2 md:grid-cols-4">
         {STATS.map((s, i) => (
           <motion.div
             key={s.label}
-            initial={{ opacity: 0, y: 10 }}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.4, delay: i * 0.06 }}
-            className="flex flex-col items-center justify-center gap-1 px-4 py-10 text-center"
+            transition={{ duration: 0.45, delay: i * 0.08 }}
+            className="group relative flex flex-col items-center justify-center gap-2 px-4 py-12 text-center transition-colors duration-300 hover:bg-white/[0.02]"
           >
-            <CountUp {...s} />
-            <span className="text-[11px] uppercase tracking-[0.14em] text-ink-faint">
+            {/* Glow accent behind number */}
+            <div
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-20 w-20 rounded-full opacity-0 blur-[40px] transition-opacity duration-500 group-hover:opacity-100"
+              style={{ background: s.glow }}
+            />
+
+            <div className="relative">
+              <CountUp {...s} />
+            </div>
+            <span className="text-[11px] uppercase tracking-[0.14em] text-ink-faint transition-colors duration-300 group-hover:text-ink-dim">
               {s.label}
             </span>
+
+            {/* Divider between items */}
+            {i < STATS.length - 1 && (
+              <div className="absolute right-0 top-1/4 hidden h-1/2 w-px bg-gradient-to-b from-transparent via-line to-transparent md:block" />
+            )}
           </motion.div>
         ))}
       </div>
+
+      {/* Gradient accent line at bottom */}
+      <div className="glow-divider" />
     </section>
   );
 }
