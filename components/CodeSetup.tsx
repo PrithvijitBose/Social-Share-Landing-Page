@@ -5,18 +5,89 @@ import { motion, useInView } from "framer-motion";
 import { Check, Copy } from "lucide-react";
 
 const CODE_LINES = [
-  { num: 1, spans: [{ text: 'import', cls: 'text-leaf' }, { text: ' { SocialShare } ', cls: 'text-ink-dim' }, { text: 'from', cls: 'text-leaf' }, { text: ' "@prithvijit/sharebutton-react"', cls: 'text-yolk' }, { text: ';', cls: 'text-ink-dim' }] },
+  {
+    num: 1,
+    spans: [
+      { text: "import", cls: "text-leaf" },
+      { text: " { SocialShare } ", cls: "text-ink-dim" },
+      { text: "from", cls: "text-leaf" },
+      { text: ' "@prithvijit/sharebutton-react"', cls: "text-yolk" },
+      { text: ";", cls: "text-ink-dim" },
+    ],
+  },
   { num: 2, spans: [] },
-  { num: 3, spans: [{ text: 'export default function', cls: 'text-leaf' }, { text: ' Page', cls: 'text-ink' }, { text: '() {', cls: 'text-ink-dim' }] },
-  { num: 4, spans: [{ text: '  return', cls: 'text-leaf' }, { text: ' (', cls: 'text-ink-dim' }] },
-  { num: 5, spans: [{ text: '    // drop it wherever you need it', cls: 'text-ink-faint' }] },
-  { num: 6, spans: [{ text: '    <', cls: 'text-ink-dim' }, { text: 'SocialShare', cls: 'text-danger' }] },
-  { num: 7, spans: [{ text: '      url', cls: 'text-ink-dim' }, { text: '={window.location.href}', cls: 'text-ink-dim' }] },
-  { num: 8, spans: [{ text: '      networks', cls: 'text-ink-dim' }, { text: '={[', cls: 'text-ink-dim' }, { text: '"whatsapp"', cls: 'text-yolk' }, { text: ', ', cls: 'text-ink-dim' }, { text: '"x"', cls: 'text-yolk' }, { text: ', ', cls: 'text-ink-dim' }, { text: '"linkedin"', cls: 'text-yolk' }, { text: ']}', cls: 'text-ink-dim' }] },
-  { num: 9, spans: [{ text: '      theme', cls: 'text-ink-dim' }, { text: '=', cls: 'text-ink-dim' }, { text: '"dark"', cls: 'text-yolk' }] },
-  { num: 10, spans: [{ text: '    ', cls: '' }, { text: '/>', cls: 'text-danger' }] },
-  { num: 11, spans: [{ text: '  );', cls: 'text-ink-dim' }] },
-  { num: 12, spans: [{ text: '}', cls: 'text-ink-dim' }] },
+  {
+    num: 3,
+    spans: [
+      { text: "export default function", cls: "text-leaf" },
+      { text: " Page", cls: "text-ink" },
+      { text: "() {", cls: "text-ink-dim" },
+    ],
+  },
+  {
+    num: 4,
+    spans: [
+      { text: "  return", cls: "text-leaf" },
+      { text: " (", cls: "text-ink-dim" },
+    ],
+  },
+  {
+    num: 5,
+    spans: [
+      { text: "    // drop it wherever you need it", cls: "text-ink-faint" },
+    ],
+  },
+  {
+    num: 6,
+    spans: [
+      { text: "    <", cls: "text-ink-dim" },
+      { text: "SocialShare", cls: "text-danger" },
+    ],
+  },
+  {
+    num: 7,
+    spans: [
+      { text: "      url", cls: "text-ink-dim" },
+      {
+        text: '="social-share-landing-page.vercel.app"',
+        cls: "text-yolk",
+      },
+    ],
+  },
+  {
+    num: 8,
+    spans: [
+      { text: "      platforms", cls: "text-ink-dim" },
+      { text: "={", cls: "text-ink-dim" },
+      { text: "'twitter'", cls: "text-yolk" },
+      { text: ", ", cls: "text-ink-dim" },
+      { text: "'linkedin'", cls: "text-yolk" },
+      { text: "}", cls: "text-ink-dim" },
+    ],
+  },
+  {
+    num: 9,
+    spans: [
+      { text: "      buttonText", cls: "text-ink-dim" },
+      { text: "=", cls: "text-ink-dim" },
+      { text: '"Share"', cls: "text-yolk" },
+    ],
+  },
+  {
+    num: 10,
+    spans: [
+      { text: "    ", cls: "" },
+      { text: "/>", cls: "text-danger" },
+    ],
+  },
+  {
+    num: 11,
+    spans: [{ text: "  );", cls: "text-ink-dim" }],
+  },
+  {
+    num: 12,
+    spans: [{ text: "}", cls: "text-ink-dim" }],
+  },
 ];
 
 const SNIPPET = `import { SocialShare } from "@prithvijit/sharebutton-react";
@@ -25,9 +96,9 @@ export default function Page() {
   return (
     // drop it wherever you need it
     <SocialShare
-      url={window.location.href}
-      networks={["whatsapp", "x", "linkedin"]}
-      theme="dark"
+      url="social-share-landing-page.vercel.app"
+      platforms = ['twitter','x', 'linkedin']
+      buttonText = 'Share'
     />
   );
 }`;
