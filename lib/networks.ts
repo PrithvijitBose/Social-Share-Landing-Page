@@ -5,6 +5,8 @@ export type NetworkId =
   | "linkedin"
   | "telegram"
   | "reddit"
+  | "pinterest"
+  | "discord"
   | "email";
 
 export interface NetworkDef {
@@ -72,6 +74,24 @@ export const NETWORKS: NetworkDef[] = [
       `https://www.reddit.com/submit?url=${encodeURIComponent(url)}&title=${encodeURIComponent(text)}`,
   },
   {
+    id: "pinterest",
+    label: "Pinterest",
+    letter: "P",
+    bg: "#E60023",
+    fg: "#fff0f0",
+    shareUrl: (url, text) =>
+      `https://pinterest.com/pin/create/button/?url=${encodeURIComponent(url)}&description=${encodeURIComponent(text)}`,
+  },
+  {
+    id: "discord",
+    label: "Discord",
+    letter: "D",
+    bg: "#5865F2",
+    fg: "#eef0ff",
+    shareUrl: (url) =>
+      `https://discord.com/channels/@me?url=${encodeURIComponent(url)}`,
+  },
+  {
     id: "email",
     label: "Email",
     letter: "@",
@@ -87,4 +107,9 @@ export const DEFAULT_ACTIVE: NetworkId[] = [
   "facebook",
   "x",
   "linkedin",
+  "telegram",
+  "reddit",
+  "pinterest",
+  "discord",
+  "email",
 ];

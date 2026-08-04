@@ -1,7 +1,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { PenLine, ShoppingBag, LayoutGrid, Newspaper } from "lucide-react";
+import { PenLine, ShoppingBag, LayoutGrid, Newspaper, Sparkles } from "lucide-react";
 import type { LucideIcon } from "lucide-react";
 
 interface UseCase {
@@ -10,42 +10,47 @@ interface UseCase {
   title: string;
   desc: string;
   iconBg: string;
+  tagColor: string;
 }
 
 const CASES: UseCase[] = [
   {
     icon: PenLine,
-    tag: "Publishing",
-    title: "Content creators",
-    desc: "Amplify blog posts, articles, and newsletters by letting readers share them in one tap.",
-    iconBg: "bg-leaf text-[#06210f]",
+    tag: "PUBLISHING",
+    title: "Content Creators & Blogs",
+    desc: "Amplify newsletter issues, posts, and articles by letting readers share in a single tap.",
+    iconBg: "bg-yolk text-yolk-ink shadow-[0_0_15px_rgba(204,255,0,0.3)]",
+    tagColor: "text-yolk border-yolk/30 bg-yolk/10",
   },
   {
     icon: ShoppingBag,
-    tag: "Commerce",
-    title: "E-commerce sites",
-    desc: "Drive more traffic and sales by making every product page instantly shareable.",
-    iconBg: "bg-yolk text-yolk-ink",
+    tag: "E-COMMERCE",
+    title: "Product Showcases",
+    desc: "Drive viral traffic and social sales by making every product drop instantly shareable.",
+    iconBg: "bg-leaf text-[#041019] shadow-[0_0_15px_rgba(0,240,255,0.3)]",
+    tagColor: "text-leaf border-leaf/30 bg-leaf/10",
   },
   {
     icon: LayoutGrid,
-    tag: "Portfolios",
-    title: "Portfolio platforms",
-    desc: "Let clients and recruiters share your work and case studies with their own networks.",
-    iconBg: "bg-bg-raised-2 text-ink border border-line",
+    tag: "PORTFOLIOS",
+    title: "Designers & Devs",
+    desc: "Let clients, recruiters, and peers showcase your projects across their networks.",
+    iconBg: "bg-violet text-[#150a28] shadow-[0_0_15px_rgba(192,132,252,0.3)]",
+    tagColor: "text-violet border-violet/30 bg-violet/10",
   },
   {
     icon: Newspaper,
-    tag: "Media",
-    title: "News portals",
-    desc: "Enable rapid distribution of breaking stories across every major platform at once.",
-    iconBg: "bg-yolk text-yolk-ink",
+    tag: "MEDIA",
+    title: "News & Media Hubs",
+    desc: "Enable ultra-fast distribution of breaking stories across all major social networks simultaneously.",
+    iconBg: "bg-pink text-[#280512] shadow-[0_0_15px_rgba(255,42,109,0.3)]",
+    tagColor: "text-pink border-pink/30 bg-pink/10",
   },
 ];
 
 export default function UseCases() {
   return (
-    <section className="py-24 md:py-28">
+    <section className="py-24 md:py-28 relative overflow-hidden">
       <div className="container-page">
         <motion.div
           initial={{ opacity: 0, y: 16 }}
@@ -54,13 +59,13 @@ export default function UseCases() {
           transition={{ duration: 0.5 }}
           className="max-w-xl"
         >
-          <span className="text-xs font-semibold uppercase tracking-[0.16em] text-leaf">
-            Use cases
+          <span className="brutal-badge">
+            <Sparkles size={14} className="fill-leaf text-leaf" /> BUILT FOR ALL WEB APPS
           </span>
-          <h2 className="mt-4 font-display text-4xl font-medium leading-[1.08] sm:text-[2.75rem]">
-            Wherever content
+          <h2 className="mt-5 font-display text-4xl font-extrabold leading-[1.06] tracking-tight sm:text-[3rem]">
+            Wherever viral content
             <br />
-            gets <span className="italic underline-swipe">shared.</span>
+            gets <span className="gradient-text-lime underline-swipe">shared.</span>
           </h2>
         </motion.div>
 
@@ -72,18 +77,18 @@ export default function UseCases() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-10%" }}
               transition={{ duration: 0.45, delay: i * 0.08 }}
-              className="group glass-card shimmer-border flex min-w-[260px] flex-1 flex-col justify-between gap-8 rounded-2xl p-6 snap-start transition-all duration-300 hover:-translate-y-2"
+              className="group glass-card shimmer-border flex min-w-[260px] flex-1 flex-col justify-between gap-8 rounded-2xl p-6 snap-start transition-all duration-300 hover:-translate-y-2 hover:border-yolk/40"
             >
               <div className="flex items-center justify-between">
-                <div className={`flex h-10 w-10 items-center justify-center rounded-xl ${c.iconBg} transition-transform duration-300 group-hover:scale-110 group-hover:rotate-3`}>
-                  <c.icon size={20} strokeWidth={1.75} />
+                <div className={`flex h-11 w-11 items-center justify-center rounded-xl font-bold ${c.iconBg} transition-transform duration-300 group-hover:scale-110 group-hover:rotate-6`}>
+                  <c.icon size={21} strokeWidth={2} />
                 </div>
-                <span className="text-[10px] font-semibold uppercase tracking-[0.12em] text-ink-faint">
+                <span className={`text-[10px] font-mono font-extrabold tracking-widest px-2.5 py-1 rounded-md border ${c.tagColor}`}>
                   {c.tag}
                 </span>
               </div>
               <div>
-                <h3 className="font-display text-lg font-semibold text-ink">{c.title}</h3>
+                <h3 className="font-display text-lg font-bold text-ink group-hover:text-yolk transition-colors">{c.title}</h3>
                 <p className="mt-2 text-sm leading-relaxed text-ink-dim">
                   {c.desc}
                 </p>

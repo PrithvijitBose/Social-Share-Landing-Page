@@ -1,21 +1,30 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,400;1,600&family=Syne:wght@600;700;800&display=swap');
 @import "tailwindcss";
 
 :root {
-  --bg: #0d0c09;
-  --bg-raised: #16140f;
-  --bg-raised-2: #1d1a13;
-  --ink: #f6f2e8;
-  --ink-dim: #a39d8c;
-  --ink-faint: #6f6a5c;
-  --yolk: #f4c518;
-  --yolk-ink: #171303;
-  --leaf: #2fbf6e;
-  --leaf-dim: #1f8f52;
-  --line: #2a2820;
-  --danger: #ef5b4e;
-  --glow-yolk: rgba(244, 197, 24, 0.15);
-  --glow-leaf: rgba(47, 191, 110, 0.12);
+  --bg: #06060c;
+  --bg-raised: #0d0c18;
+  --bg-raised-2: #161428;
+  --ink: #f3f0ff;
+  --ink-dim: #9ca3af;
+  --ink-faint: #6b7280;
+  
+  /* Gen Z Electric Palette */
+  --yolk: #ccff00;         /* Electric Acid Lime */
+  --yolk-ink: #06060c;     /* Deep dark text on lime */
+  --leaf: #00f0ff;         /* Cyber Cyan */
+  --leaf-dim: #0284c7;
+  --violet: #c084fc;       /* Acid Violet */
+  --magenta: #e056fd;      /* Neon Magenta */
+  --pink: #ff2a6d;         /* Cyber Pink */
+  
+  --line: #222036;
+  --line-bright: #3b375c;
+  --danger: #ff2a6d;
+  
+  --glow-yolk: rgba(204, 255, 0, 0.2);
+  --glow-leaf: rgba(0, 240, 255, 0.18);
+  --glow-violet: rgba(192, 132, 252, 0.18);
 }
 
 @theme inline {
@@ -29,11 +38,15 @@
   --color-yolk-ink: var(--yolk-ink);
   --color-leaf: var(--leaf);
   --color-leaf-dim: var(--leaf-dim);
+  --color-violet: var(--violet);
+  --color-magenta: var(--magenta);
+  --color-pink: var(--pink);
   --color-line: var(--line);
   --color-danger: var(--danger);
-  --font-display: "Playfair Display", "Iowan Old Style", "Palatino Linotype", Palatino, "Book Antiqua", Georgia, ui-serif, serif;
-  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  --font-mono: "SF Mono", "Cascadia Code", "Roboto Mono", Consolas, "Liberation Mono", ui-monospace, monospace;
+  
+  --font-display: "Syne", "Plus Jakarta Sans", sans-serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "JetBrains Mono", "SF Mono", Consolas, monospace;
 }
 
 * {
@@ -48,11 +61,20 @@ body {
   background: var(--bg);
   color: var(--ink);
   font-family: var(--font-sans);
+  overflow-x: hidden;
 }
 
 ::selection {
   background: var(--yolk);
   color: var(--yolk-ink);
+}
+
+/* ── Cyber grid background ──────────────────── */
+.cyber-grid {
+  background-size: 40px 40px;
+  background-image: 
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
 }
 
 /* ── grain texture ─────────────────────────── */
@@ -61,14 +83,14 @@ body {
   inset: 0;
   pointer-events: none;
   z-index: 60;
-  opacity: 0.035;
+  opacity: 0.025;
   mix-blend-mode: overlay;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
 /* ── containers ────────────────────────────── */
 .container-page {
-  max-width: 1180px;
+  max-width: 1200px;
   margin-inline: auto;
   padding-inline: 24px;
 }
@@ -79,43 +101,81 @@ body {
   }
 }
 
-/* ── text effects ──────────────────────────── */
-.underline-swipe {
-  background-image: linear-gradient(var(--yolk), var(--yolk));
-  background-repeat: no-repeat;
-  background-position: 0 92%;
-  background-size: 100% 0.28em;
+/* ── Gen Z typography & highlights ──────────── */
+.text-stroke-black {
+  -webkit-text-stroke: 2.5px #06060c;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.9));
 }
 
-.gradient-text {
-  background: linear-gradient(135deg, var(--yolk), var(--leaf));
+.underline-swipe {
+  background-image: linear-gradient(120deg, var(--yolk), var(--leaf));
+  background-repeat: no-repeat;
+  background-position: 0 90%;
+  background-size: 100% 0.25em;
+}
+
+.gradient-text-lime {
+  background: linear-gradient(135deg, #ccff00 0%, #00f0ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
-/* ── glassmorphism ─────────────────────────── */
+.gradient-text-violet {
+  background: linear-gradient(135deg, #e056fd 0%, #c084fc 50%, #00f0ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* ── Cyber brutal badges ────────────────────── */
+.brutal-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.85rem;
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  background: rgba(204, 255, 0, 0.06);
+  color: var(--yolk);
+  border: 1px solid rgba(204, 255, 0, 0.3);
+  box-shadow: 0 0 15px rgba(204, 255, 0, 0.1);
+  transition: all 0.25s ease;
+}
+
+.brutal-badge:hover {
+  background: rgba(204, 255, 0, 0.12);
+  border-color: var(--yolk);
+  transform: translateY(-1px);
+  box-shadow: 0 0 25px rgba(204, 255, 0, 0.25);
+}
+
+/* ── Glassmorphism ─────────────────────────── */
 .glass {
-  background: rgba(22, 20, 15, 0.6);
-  backdrop-filter: blur(20px);
-  -webkit-backdrop-filter: blur(20px);
-  border: 1px solid rgba(246, 242, 232, 0.06);
+  background: rgba(13, 12, 24, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .glass-card {
-  background: rgba(29, 26, 19, 0.5);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(246, 242, 232, 0.08);
-  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  background: rgba(22, 20, 40, 0.65);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 .glass-card:hover {
-  border-color: rgba(244, 197, 24, 0.2);
-  box-shadow: 0 0 30px rgba(244, 197, 24, 0.06), inset 0 0 30px rgba(244, 197, 24, 0.02);
+  border-color: rgba(204, 255, 0, 0.35);
+  box-shadow: 0 0 35px rgba(204, 255, 0, 0.1), inset 0 0 20px rgba(204, 255, 0, 0.03);
 }
 
-/* ── shimmer border ────────────────────────── */
+/* ── Shimmer border ────────────────────────── */
 .shimmer-border {
   position: relative;
   overflow: hidden;
@@ -130,8 +190,8 @@ body {
   background: linear-gradient(
     135deg,
     transparent 20%,
-    rgba(244, 197, 24, 0.4) 40%,
-    rgba(47, 191, 110, 0.3) 60%,
+    rgba(204, 255, 0, 0.6) 40%,
+    rgba(0, 240, 255, 0.5) 60%,
     transparent 80%
   );
   background-size: 300% 300%;
@@ -149,7 +209,24 @@ body {
   opacity: 1;
 }
 
-/* ── keyframe animations ───────────────────── */
+/* ── Infinite Marquee Ticker ───────────────── */
+.marquee-container {
+  overflow: hidden;
+  white-space: nowrap;
+  position: relative;
+}
+
+.marquee-content {
+  display: inline-flex;
+  animation: marquee-infinite 25s linear infinite;
+}
+
+@keyframes marquee-infinite {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+/* ── Keyframe animations ───────────────────── */
 @keyframes shimmer {
   0% { background-position: 100% 100%; }
   50% { background-position: 0% 0%; }
@@ -167,14 +244,8 @@ body {
 }
 
 @keyframes pulse-glow {
-  0%, 100% { box-shadow: 0 0 20px rgba(244, 197, 24, 0.15); }
-  50% { box-shadow: 0 0 40px rgba(244, 197, 24, 0.3), 0 0 60px rgba(244, 197, 24, 0.1); }
-}
-
-@keyframes gradient-shift {
-  0% { background-position: 0% 50%; }
-  50% { background-position: 100% 50%; }
-  100% { background-position: 0% 50%; }
+  0%, 100% { box-shadow: 0 0 20px rgba(204, 255, 0, 0.2); }
+  50% { box-shadow: 0 0 45px rgba(204, 255, 0, 0.45), 0 0 70px rgba(0, 240, 255, 0.2); }
 }
 
 @keyframes badge-shimmer {
@@ -187,11 +258,6 @@ body {
   50% { opacity: 0; }
 }
 
-@keyframes slide-up {
-  from { opacity: 0; transform: translateY(16px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
 @keyframes scroll-hint {
   0%, 100% { opacity: 0.4; transform: translateY(0); }
   50% { opacity: 1; transform: translateY(6px); }
@@ -202,7 +268,7 @@ body {
   100% { background-position: 200% 0; }
 }
 
-/* ── utility classes ───────────────────────── */
+/* ── Utility classes ───────────────────────── */
 .animate-float {
   animation: float 6s ease-in-out infinite;
 }
@@ -217,30 +283,25 @@ body {
 
 .gradient-mesh-hero {
   background:
-    radial-gradient(ellipse 60% 50% at 20% 30%, rgba(244, 197, 24, 0.12) 0%, transparent 70%),
-    radial-gradient(ellipse 50% 60% at 80% 20%, rgba(47, 191, 110, 0.08) 0%, transparent 70%),
-    radial-gradient(ellipse 40% 40% at 60% 80%, rgba(244, 197, 24, 0.06) 0%, transparent 70%);
+    radial-gradient(ellipse 60% 50% at 20% 25%, rgba(204, 255, 0, 0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 50% 60% at 80% 20%, rgba(192, 132, 252, 0.15) 0%, transparent 70%),
+    radial-gradient(ellipse 40% 40% at 50% 80%, rgba(0, 240, 255, 0.12) 0%, transparent 70%);
 }
 
 .gradient-mesh-cta {
   background:
-    radial-gradient(ellipse 50% 50% at 30% 50%, rgba(244, 197, 24, 0.1) 0%, transparent 70%),
-    radial-gradient(ellipse 60% 40% at 70% 30%, rgba(47, 191, 110, 0.08) 0%, transparent 70%);
+    radial-gradient(ellipse 50% 50% at 30% 50%, rgba(204, 255, 0, 0.14) 0%, transparent 70%),
+    radial-gradient(ellipse 60% 40% at 70% 30%, rgba(0, 240, 255, 0.12) 0%, transparent 70%);
 }
 
 .glow-divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--yolk), var(--leaf), transparent);
+  background: linear-gradient(90deg, transparent, var(--yolk), var(--leaf), var(--violet), transparent);
   background-size: 200% 100%;
   animation: glow-line 4s linear infinite;
 }
 
-/* ── 3D tilt ───────────────────────────────── */
-.card-tilt {
-  transform-style: preserve-3d;
-}
-
-/* ── nav hover underline ───────────────────── */
+/* ── Nav links ─────────────────────────────── */
 .nav-link {
   position: relative;
 }
@@ -248,63 +309,42 @@ body {
 .nav-link::after {
   content: "";
   position: absolute;
-  bottom: -2px;
+  bottom: -4px;
   left: 0;
   width: 0;
   height: 2px;
   background: var(--yolk);
-  border-radius: 1px;
-  transition: width 0.3s ease;
+  border-radius: 9999px;
+  transition: width 0.25s ease;
+  box-shadow: 0 0 10px var(--yolk);
 }
 
 .nav-link:hover::after {
   width: 100%;
 }
 
-/* ── code line number gutter ───────────────── */
+/* ── Code line gutter ──────────────────────── */
 .code-line-number {
   color: var(--ink-faint);
-  opacity: 0.4;
+  opacity: 0.5;
   user-select: none;
-  min-width: 2ch;
+  min-width: 2.2ch;
   text-align: right;
-  padding-right: 1em;
+  padding-right: 1.2em;
 }
 
-/* ── reduced motion ────────────────────────── */
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
-  *, *::before, *::after {
-    animation-duration: 0.001ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.001ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
-/* ── focus visibility ──────────────────────── */
-a:focus-visible,
-button:focus-visible,
-input:focus-visible,
-[tabindex]:focus-visible {
-  outline: 2px solid var(--yolk);
-  outline-offset: 3px;
-  border-radius: 4px;
-}
-
-/* ── scrollbar ─────────────────────────────── */
+/* ── Scrollbars ────────────────────────────── */
 ::-webkit-scrollbar {
-  width: 10px;
+  width: 8px;
+  height: 8px;
 }
 ::-webkit-scrollbar-track {
   background: var(--bg);
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(180deg, var(--line), rgba(244, 197, 24, 0.2));
-  border-radius: 8px;
+  background: linear-gradient(180deg, var(--line-bright), rgba(204, 255, 0, 0.3));
+  border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: linear-gradient(180deg, var(--ink-faint), rgba(244, 197, 24, 0.4));
+  background: linear-gradient(180deg, var(--yolk), var(--leaf));
 }
