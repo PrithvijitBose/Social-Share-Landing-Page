@@ -9,16 +9,17 @@ interface Stat {
   label: string;
   prefix?: string;
   glow: string;
+  colorClass: string;
 }
 
 const STATS: Stat[] = [
-  { value: 1, suffix: "", label: "component", glow: "rgba(244, 197, 24, 0.15)" },
-  { value: 9, suffix: "", label: "share networks", glow: "rgba(47, 191, 110, 0.15)" },
-  { value: 0, suffix: "", label: "runtime dependencies", glow: "rgba(244, 197, 24, 0.15)" },
-  { value: 30, suffix: "", label: "seconds setup time", glow: "rgba(47, 191, 110, 0.15)" },
+  { value: 1, suffix: "", label: "React Component", glow: "rgba(204, 255, 0, 0.25)", colorClass: "text-yolk" },
+  { value: 9, suffix: "", label: "Share Networks", glow: "rgba(0, 240, 255, 0.25)", colorClass: "text-leaf" },
+  { value: 0, suffix: "", label: "Runtime Dependencies", glow: "rgba(192, 132, 252, 0.25)", colorClass: "text-violet" },
+  { value: 30, suffix: "s", label: "Setup Time", glow: "rgba(204, 255, 0, 0.25)", colorClass: "text-yolk" },
 ];
 
-function CountUp({ value, suffix, prefix }: Stat) {
+function CountUp({ value, suffix, prefix, colorClass }: Stat) {
   const ref = useRef<HTMLSpanElement>(null);
   const inView = useInView(ref, { once: true, margin: "-10% 0px" });
   const [display, setDisplay] = useState(0);
@@ -39,7 +40,7 @@ function CountUp({ value, suffix, prefix }: Stat) {
   }, [inView, value]);
 
   return (
-    <span ref={ref} className="font-display text-4xl font-semibold sm:text-5xl">
+    <span ref={ref} className={`font-display text-5xl font-extrabold tracking-tight sm:text-6xl ${colorClass}`}>
       {prefix}
       {display}
       {suffix}
@@ -49,8 +50,7 @@ function CountUp({ value, suffix, prefix }: Stat) {
 
 export default function Stats() {
   return (
-    <section className="relative border-y border-line bg-bg-raised overflow-hidden">
-      {/* Gradient accent line at top */}
+    <section className="relative border-y border-white/10 bg-bg-raised/70 overflow-hidden">
       <div className="glow-divider" />
 
       <div className="container-page grid grid-cols-2 md:grid-cols-4">
@@ -61,30 +61,29 @@ export default function Stats() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45, delay: i * 0.08 }}
-            className="group relative flex flex-col items-center justify-center gap-2 px-4 py-12 text-center transition-colors duration-300 hover:bg-white/[0.02]"
+            className="group relative flex flex-col items-center justify-center gap-2.5 px-4 py-12 text-center transition-colors duration-300 hover:bg-white/[0.03]"
           >
             {/* Glow accent behind number */}
             <div
-              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-20 w-20 rounded-full opacity-0 blur-[40px] transition-opacity duration-500 group-hover:opacity-100"
+              className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 h-24 w-24 rounded-full opacity-0 blur-[50px] transition-opacity duration-500 group-hover:opacity-100"
               style={{ background: s.glow }}
             />
 
             <div className="relative">
               <CountUp {...s} />
             </div>
-            <span className="text-[11px] uppercase tracking-[0.14em] text-ink-faint transition-colors duration-300 group-hover:text-ink-dim">
+            <span className="text-[12px] font-mono font-bold uppercase tracking-[0.14em] text-ink-dim transition-colors duration-300 group-hover:text-ink">
               {s.label}
             </span>
 
-            {/* Divider between items */}
+            {/* Divider line between grid items */}
             {i < STATS.length - 1 && (
-              <div className="absolute right-0 top-1/4 hidden h-1/2 w-px bg-gradient-to-b from-transparent via-line to-transparent md:block" />
+              <div className="absolute right-0 top-1/4 hidden h-1/2 w-px bg-gradient-to-b from-transparent via-white/10 to-transparent md:block" />
             )}
           </motion.div>
         ))}
       </div>
 
-      {/* Gradient accent line at bottom */}
       <div className="glow-divider" />
     </section>
   );
