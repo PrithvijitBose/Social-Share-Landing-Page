@@ -8,9 +8,14 @@ const CODE_LINES = [
   {
     num: 1,
     spans: [
+
       { text: "import", cls: "text-leaf font-bold" },
       { text: " { SocialShare } ", cls: "text-ink" },
       { text: "from", cls: "text-leaf font-bold" },
+
+      { text: "import", cls: "text-leaf" },
+      { text: " { SocialShare } ", cls: "text-ink-dim" },
+      { text: "from", cls: "text-leaf" },
       { text: ' "@prithvijit/sharebutton-react"', cls: "text-yolk" },
       { text: ";", cls: "text-ink-dim" },
     ],
@@ -19,15 +24,20 @@ const CODE_LINES = [
   {
     num: 3,
     spans: [
+
       { text: "export default function", cls: "text-violet font-bold" },
       { text: " Page", cls: "text-yolk font-bold" },
+      { text: "export default function", cls: "text-leaf" },
+      { text: " Page", cls: "text-ink" },
       { text: "() {", cls: "text-ink-dim" },
     ],
   },
   {
     num: 4,
     spans: [
+
       { text: "  return", cls: "text-violet font-bold" },
+      { text: "  return", cls: "text-leaf" },
       { text: " (", cls: "text-ink-dim" },
     ],
   },
@@ -37,6 +47,7 @@ const CODE_LINES = [
       { text: "    ", cls: "" },
       { text: "<", cls: "text-ink-dim" },
       { text: "SocialShare", cls: "text-pink font-bold" },
+      { text: "    // drop it wherever you need it", cls: "text-ink-faint" },
     ],
   },
   {
@@ -47,20 +58,35 @@ const CODE_LINES = [
         text: '="https://mysite.com/article"',
         cls: "text-yolk",
       },
+      { text: "    <", cls: "text-ink-dim" },
+      { text: "SocialShare", cls: "text-danger" },
     ],
   },
   {
     num: 7,
     spans: [
+
       { text: "      theme", cls: "text-leaf font-semibold" },
       { text: '="dark"', cls: "text-yolk" },
+      { text: "      url", cls: "text-ink-dim" },
+      {
+        text: '="social-share-landing-page.vercel.app"',
+        cls: "text-yolk",
+      },
     ],
   },
   {
     num: 8,
     spans: [
+
       { text: "      buttonStyle", cls: "text-leaf font-semibold" },
       { text: '="default"', cls: "text-yolk" },
+      { text: "      platforms", cls: "text-ink-dim" },
+      { text: "={", cls: "text-ink-dim" },
+      { text: "'twitter'", cls: "text-yolk" },
+      { text: ", ", cls: "text-ink-dim" },
+      { text: "'linkedin'", cls: "text-yolk" },
+      { text: "}", cls: "text-ink-dim" },
     ],
   },
   {
@@ -71,6 +97,9 @@ const CODE_LINES = [
       { text: "{(platform, url)", cls: "text-ink" },
       { text: " => ", cls: "text-violet font-bold" },
       { text: "console.log(platform)}", cls: "text-ink-dim" },
+      { text: "      buttonText", cls: "text-ink-dim" },
+      { text: "=", cls: "text-ink-dim" },
+      { text: '"Share"', cls: "text-yolk" },
     ],
   },
   {
@@ -78,6 +107,7 @@ const CODE_LINES = [
     spans: [
       { text: "    ", cls: "" },
       { text: "/>", cls: "text-pink font-bold" },
+      { text: "/>", cls: "text-danger" },
     ],
   },
   {
@@ -99,6 +129,9 @@ export default function Page() {
       theme="dark"
       buttonStyle="default"
       onShare={(platform, url) => console.log(platform)}
+      url="social-share-landing-page.vercel.app"
+      platforms = ['twitter','x', 'linkedin']
+      buttonText = 'Share'
     />
   );
 }`;
