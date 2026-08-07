@@ -12,20 +12,17 @@ def detect_knowledge_query(issue: Dict[str, Any], comments: List[Dict[str, Any]]
     Detects if there is a query directed to @Knowledge in comments or issue body.
     Returns (query_text, author_username).
     """
-    # Check comments (reverse order to find latest @Knowledge mention)
     for c in reversed(comments):
         body = c.get("body", "")
         if "@Knowledge" in body or "@knowledge" in body:
             author = c.get("user", {}).get("login", "Contributor")
             return body.strip(), author
             
-    # Check issue body
     issue_body = issue.get("body", "")
     if "@Knowledge" in issue_body or "@knowledge" in issue_body:
         author = issue.get("user", {}).get("login", "Maintainer")
         return issue_body.strip(), author
         
-    # Default fallback question if no explicit @Knowledge tag found
     return "What are the prerequisites and setup instructions for this repository?", "User"
 
 
@@ -48,8 +45,8 @@ def call_mistral_api(prompt_system: str, prompt_user: str) -> str:
             {"role": "system", "content": prompt_system},
             {"role": "user", "content": prompt_user}
         ],
-        "temperature": 0.3,
-        "max_tokens": 800
+        "temperature": 0.2,
+        "max_tokens": 1000
     }
     
     try:
@@ -75,9 +72,10 @@ def generate_knowledge_answer(
 ) -> Dict[str, Any]:
     """
     Core @Knowledge Agent execution engine:
-    1. Reads Issue Title, Body & Comments.
-    2. Identifies and fetches referenced files/documents from GitHub API.
-    3. Invokes Mistral AI (mistral-small-2506) to summarize and answer.
+    1. Reads KNOWLEDGE.md FIRST from GitHub API to establish repository rules & guidelines.
+    2. Reads Issue Title, Body & Comments.
+    3. Fetches referenced files/documents from GitHub API.
+    4. Invokes Mistral AI (mistral-small-2506) following strict KNOWLEDGE.md rules.
     """
     if custom_query:
         query_text = custom_query
@@ -85,22 +83,50 @@ def generate_knowledge_answer(
     else:
         query_text, query_author = detect_knowledge_query(issue, comments)
     
-    # Combine issue & comments text to extract references
+    # 1. ALWAYS Fetch KNOWLEDGE.md FIRST
+    knowledge_rules_content = github_auth.fetch_repo_file_content(access_token, owner, repo, "KNOWLEDGE.md")
+    
+    # 2. Extract referenced candidate files
     combined_text = f"{issue.get('title', '')}\n{issue.get('body', '')}\n"
     for c in comments:
         combined_text += f"\n{c.get('body', '')}"
         
     candidate_files = github_auth.extract_referenced_files(combined_text)
     
-    # Fetch content of candidate files from GitHub API
+    # 3. Fetch candidate files
     fetched_files = {}
+    if knowledge_rules_content:
+        fetched_files["KNOWLEDGE.md"] = knowledge_rules_content[:3000]
+        
     for file_path in candidate_files:
+        if file_path == "KNOWLEDGE.md":
+            continue
         content = github_auth.fetch_repo_file_content(access_token, owner, repo, file_path)
         if content:
-            # Truncate file content to avoid overloading LLM token window
             fetched_files[file_path] = content[:3000]
             
-    # Prepare prompt context for Mistral AI
+    # 4. Formulate System Prompt with KNOWLEDGE.md Rules Priority
+    if knowledge_rules_content:
+        system_prompt = (
+            "You are @Knowledge, an engineering context assistant for this repository. "
+            "You MUST STRICTLY follow all rules defined in KNOWLEDGE.md below before answering:\n\n"
+            f"=== MANDATORY REPOSITORY RULES (KNOWLEDGE.md) ===\n{knowledge_rules_content}\n"
+            "=================================================\n\n"
+            "Key Requirements:\n"
+            "- Source Priority: 1. Issue info, 2. Explicitly referenced docs, 3. README/CONTRIBUTING/KNOWLEDGE.md, 4. Source code.\n"
+            "- No Hallucination: Never invent decisions, APIs, or requirements.\n"
+            "- Insufficient Info: If sources lack info, output: '> I couldn\\'t find enough project-specific information to answer this reliably. Please contact a maintainer or ask them to provide the relevant documentation.'\n"
+            "- Evidence: Trace every claim to a file/issue source.\n"
+            "- Format: Clean, concise GitHub markdown."
+        )
+    else:
+        system_prompt = (
+            "You are @Knowledge, an AI GitHub assistant like CodeRabbit. "
+            "Answer the user query accurately, concisely, and cleanly based on the repository content provided. "
+            "Never invent details not present in the files."
+        )
+        
+    # Build User Prompt
     repo_context = f"Repository: {owner}/{repo}\nIssue #{issue.get('number')}: {issue.get('title')}\n"
     repo_context += f"Issue Body:\n{issue.get('body', '')}\n\n"
     
@@ -114,22 +140,15 @@ def generate_knowledge_answer(
         for fname, fcontent in fetched_files.items():
             repo_context += f"\nFile [{fname}]:\n{fcontent}\n"
             
-    system_prompt = (
-        "You are @Knowledge, an AI GitHub assistant like CodeRabbit. "
-        "Your job is to answer user queries posted on GitHub issues accurately, concisely, and cleanly based on the repository content provided. "
-        "Use GitHub markdown format. Be friendly, structured, and direct."
-    )
-    
-    user_prompt = f"{repo_context}\n\nUser Question: {query_text}\n\nPlease generate a clear, summarized answer for @{query_author}:"
+    user_prompt = f"{repo_context}\n\nContributor Question (@{query_author}): {query_text}\n\nPlease generate a response adhering to KNOWLEDGE.md rules:"
     
     # Call Mistral AI model (mistral-small-2506)
     llm_answer = call_mistral_api(system_prompt, user_prompt)
     
     if llm_answer:
         final_answer = llm_answer
-        engine_used = f"Mistral AI ({config.MISTRAL_MODEL})"
+        engine_used = f"Mistral AI ({config.MISTRAL_MODEL}) [KNOWLEDGE.md Enforced]"
     else:
-        # Fallback summarizer if Mistral API key is missing or unreachable
         final_answer = _fallback_summarizer(query_author, query_text, fetched_files)
         engine_used = "Built-in Contextual Summarizer (Fallback)"
         
@@ -147,15 +166,12 @@ def _fallback_summarizer(query_author: str, query_text: str, fetched_files: Dict
     """Fallback summarizer if Mistral API is not configured."""
     summary_sections = []
     
-    if "requirements.txt" in fetched_files:
-        summary_sections.append("#### 📦 Dependencies & Packages (`requirements.txt`)\n" + 
-            "\n".join([f"- `{line.strip()}`" for line in fetched_files["requirements.txt"].splitlines() if line.strip() and not line.startswith("#")])
-        )
+    if "KNOWLEDGE.md" in fetched_files:
+        summary_sections.append("#### 📜 Repository Rules (`KNOWLEDGE.md`)\n" + fetched_files["KNOWLEDGE.md"][:500])
         
-    if ".env.example" in fetched_files or "config.py" in fetched_files:
-        env_content = fetched_files.get(".env.example", "") or fetched_files.get("config.py", "")
-        summary_sections.append("#### 🔑 Configuration (`.env.example` / `config.py`)\n" + 
-            "\n".join([f"- `{line.strip()}`" for line in env_content.splitlines() if line.strip() and not line.startswith("#")])
+    if "requirements.txt" in fetched_files:
+        summary_sections.append("#### 📦 Dependencies (`requirements.txt`)\n" + 
+            "\n".join([f"- `{line.strip()}`" for line in fetched_files["requirements.txt"].splitlines() if line.strip() and not line.startswith("#")])
         )
         
     if "README.md" in fetched_files:
