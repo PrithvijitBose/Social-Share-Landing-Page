@@ -182,10 +182,11 @@ def extract_referenced_files(text: str) -> List[str]:
     matches = re.findall(pattern, text)
     
     # Standard ground truth docs to check by default if present
-    defaults = ["README.md", "requirements.txt", "config.py", ".env.example"]
+    defaults = ["KNOWLEDGE.md", "README.md", "CONTRIBUTING.md", "requirements.txt", "config.py", ".env.example"]
     
     unique_files = list(set(matches + defaults))
     return unique_files
+
 
 
 def post_issue_comment(access_token: str, owner: str, repo: str, issue_number: int, comment_body: str) -> bool:
@@ -211,6 +212,9 @@ def post_issue_comment(access_token: str, owner: str, repo: str, issue_number: i
             return True
     except Exception as e:
         print(f"Error posting comment to issue #{issue_number}: {e}")
+        if hasattr(e, 'response') and e.response is not None:
+            print(f"Response details: {e.response.text}")
         return False
+
 
 
